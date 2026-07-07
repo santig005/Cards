@@ -24,6 +24,11 @@
   --shadow-e1: 0 1px 2px rgb(28 25 23 / 0.04), 0 2px 6px -2px rgb(28 25 23 / 0.07);
   --shadow-e2: 0 4px 14px -3px rgb(28 25 23 / 0.10);
   --shadow-e3: 0 16px 40px -10px rgb(28 25 23 / 0.18);
+
+  /* Animaciones registradas como utilidades (animate-marquee) — más robusto
+     que clases custom porque genera la utilidad junto al resto de Tailwind. */
+  --animate-marquee: marquee 36s linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%); } }
 }
 
 /* ─── Modo noche — overrides de tokens (OKLCH cálido, no negro puro) ─────────── */
@@ -300,15 +305,6 @@ input[type='number'] { -moz-appearance: textfield; }
   border: 2px solid transparent;
   animation: border-spin 5s linear infinite;
 }
-
-/* Marquee infinito (franja de tipos de negocio) */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
-}
-.marquee-track:hover { animation-play-state: paused; }
 
 /* Línea conectora que se dibuja (cómo funciona) */
 @keyframes draw-line { to { stroke-dashoffset: 0; } }

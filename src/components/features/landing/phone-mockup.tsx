@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { ScrollRotate } from './scroll-rotate'
 import { Tilt } from './tilt'
 
 const TOTAL_STAMPS = 10
@@ -37,7 +38,8 @@ export function PhoneMockup(): React.JSX.Element {
       {/* Glow detrás del teléfono */}
       <div className="absolute inset-0 blur-3xl bg-amber-500/15 rounded-full scale-125 pointer-events-none" />
 
-      <Tilt max={9}>
+      <ScrollRotate>
+      <Tilt max={7}>
         {/* Marco */}
         <div className="relative bg-stone-900 rounded-[44px] p-3 border border-stone-700 shadow-[0_50px_100px_-20px_rgb(0_0_0_/_0.8)]">
           {/* Pantalla */}
@@ -157,6 +159,7 @@ export function PhoneMockup(): React.JSX.Element {
           </div>
         </div>
       </Tilt>
+      </ScrollRotate>
     </div>
   )
 }

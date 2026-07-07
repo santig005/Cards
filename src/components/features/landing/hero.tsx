@@ -10,7 +10,7 @@ function AnimatedHeadline(): React.JSX.Element {
   const lineTwo = ['Sin', 'tarjetas', 'físicas.']
 
   return (
-    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight mb-6">
+    <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight mb-6">
       <span className="text-stone-100">
         {lineOne.map((word, i) => (
           <span key={word} className="word-mask">
@@ -60,9 +60,9 @@ export function Hero(): React.JSX.Element {
       {/* Luz que sigue al cursor */}
       <CursorGlow />
 
-      <div className="relative max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-14 lg:gap-8 items-center">
+      <div className="relative max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-[1.15fr_1fr] gap-14 items-center">
         {/* ── Columna izquierda: copy ── */}
-        <div className="text-center lg:text-left">
+        <div className="text-center md:text-left">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/25 bg-amber-500/[0.06] text-amber-400 text-[13px] font-medium mb-7 animate-fade-up">
             <span className="relative flex h-2 w-2">
@@ -74,13 +74,13 @@ export function Hero(): React.JSX.Element {
 
           <AnimatedHeadline />
 
-          <p className="text-lg text-stone-400 max-w-lg mx-auto lg:mx-0 mb-9 leading-relaxed animate-fade-up stagger-4">
+          <p className="text-lg text-stone-400 max-w-lg mx-auto md:mx-0 mb-9 leading-relaxed animate-fade-up stagger-4">
             Creá tu programa de sellos digital en 2 minutos. Tus clientes acumulan
             puntos con su celular — sin apps, sin fricción.
           </p>
 
           {/* CTAs */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center mb-12 animate-fade-up stagger-5">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start items-center mb-12 animate-fade-up stagger-5">
             <Magnetic>
               <Link
                 href="/registro"
@@ -99,9 +99,9 @@ export function Hero(): React.JSX.Element {
           </div>
 
           {/* Stats con contador animado */}
-          <div className="flex items-start justify-center lg:justify-start gap-8 sm:gap-10 animate-fade-up stagger-6">
+          <div className="flex items-start justify-center md:justify-start gap-8 sm:gap-10 animate-fade-up stagger-6">
             {STATS.map((stat) => (
-              <div key={stat.label} className="text-center lg:text-left">
+              <div key={stat.label} className="text-center md:text-left">
                 <p className="text-3xl font-black tabular-nums bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent">
                   <CountUp end={stat.end} suffix={stat.suffix} />
                 </p>
@@ -116,7 +116,7 @@ export function Hero(): React.JSX.Element {
           <PhoneMockup />
 
           {/* Chip flotante: sello registrado */}
-          <div className="chip-float-a absolute top-[6%] left-0 sm:left-[4%] lg:-left-8 glass-dark rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-[0_16px_40px_-10px_rgb(0_0_0_/_0.6)] animate-fade-up stagger-5">
+          <div className="chip-float-a absolute top-[1%] left-0 sm:left-[4%] lg:top-[6%] lg:-left-8 glass-dark rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-[0_16px_40px_-10px_rgb(0_0_0_/_0.6)] animate-fade-up stagger-5">
             <div className="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-sm">
               ☕
             </div>
@@ -127,7 +127,7 @@ export function Hero(): React.JSX.Element {
           </div>
 
           {/* Chip flotante: premio */}
-          <div className="chip-float-b absolute bottom-[16%] -right-2 sm:right-[2%] lg:-right-4 glass-dark rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-[0_16px_40px_-10px_rgb(0_0_0_/_0.6)] animate-fade-up stagger-6">
+          <div className="chip-float-b absolute bottom-[2%] -right-2 sm:right-[2%] lg:bottom-[16%] lg:-right-4 glass-dark rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-[0_16px_40px_-10px_rgb(0_0_0_/_0.6)] animate-fade-up stagger-6">
             <div className="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-sm">
               🏆
             </div>
