@@ -345,6 +345,33 @@ input[type='number'] { -moz-appearance: textfield; }
   pointer-events: none;
 }
 
+/* Shine sweep: destello diagonal que cruza el botón al hacer hover */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: -75%;
+  width: 50%;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / .45), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+}
+.btn-shine:hover::after { left: 125%; }
+
+/* Chips flotantes alrededor del teléfono */
+@keyframes chip-float-a {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-10px) rotate(-1deg); }
+}
+@keyframes chip-float-b {
+  0%, 100% { transform: translateY(-6px) rotate(2deg); }
+  50%      { transform: translateY(4px) rotate(1deg); }
+}
+.chip-float-a { animation: chip-float-a 4.5s ease-in-out infinite; }
+.chip-float-b { animation: chip-float-b 5.5s ease-in-out infinite; }
+
 /* Fondo de rejilla fina (hero) */
 .grid-fade {
   background-image:

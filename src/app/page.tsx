@@ -5,6 +5,7 @@ import { Hero } from '@/components/features/landing/hero'
 import { Marquee } from '@/components/features/landing/marquee'
 import { HowItWorks } from '@/components/features/landing/how-it-works'
 import { Features } from '@/components/features/landing/features'
+import { Testimonials } from '@/components/features/landing/testimonials'
 import { Pricing } from '@/components/features/landing/pricing'
 import { FinalCta } from '@/components/features/landing/final-cta'
 import { LandingFooter } from '@/components/features/landing/footer'
@@ -21,6 +22,7 @@ export default async function RootPage(): Promise<React.JSX.Element> {
       <Marquee />
       <HowItWorks />
       <Features />
+      <Testimonials />
       <Pricing />
       <FinalCta />
       <LandingFooter />

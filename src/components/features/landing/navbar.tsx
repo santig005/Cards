@@ -32,7 +32,9 @@ export function LandingNavbar(): React.JSX.Element {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass-dark' : 'bg-transparent border-b border-transparent'
+        scrolled
+          ? 'bg-stone-950/90 backdrop-blur-xl border-b border-amber-500/10 shadow-[0_8px_30px_-12px_rgb(0_0_0_/_0.5)]'
+          : 'bg-transparent border-b border-transparent'
       }`}
     >
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -71,7 +73,7 @@ export function LandingNavbar(): React.JSX.Element {
           </Link>
           <Link
             href="/registro"
-            className="h-9 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 text-sm font-bold hover:from-amber-400 hover:to-amber-500 transition-all hover:scale-[1.04] active:scale-[0.98] shadow-[0_4px_12px_-2px_rgb(245_158_11_/_0.4)] flex items-center"
+            className="btn-shine h-9 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 text-sm font-bold hover:from-amber-400 hover:to-amber-500 transition-all hover:scale-[1.04] active:scale-[0.98] shadow-[0_4px_12px_-2px_rgb(245_158_11_/_0.4)] flex items-center"
           >
             Empezar gratis →
           </Link>

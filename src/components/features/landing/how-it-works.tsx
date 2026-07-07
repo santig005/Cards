@@ -36,7 +36,7 @@ export function HowItWorks(): React.JSX.Element {
     <section id="como-funciona" className="bg-stone-50 py-24 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4">
         <Reveal className="text-center mb-16">
-          <p className="text-amber-600 text-sm font-bold uppercase tracking-widest mb-3">Proceso</p>
+          <p className="text-amber-600 text-[13px] font-bold uppercase tracking-[0.18em] mb-3">Proceso</p>
           <h2 className="text-4xl md:text-5xl font-black text-stone-900 mb-4">Configuralo en 3 pasos</h2>
           <p className="text-stone-500 text-lg max-w-xl mx-auto">
             De cero a tu programa de fidelización activo en menos de 5 minutos.

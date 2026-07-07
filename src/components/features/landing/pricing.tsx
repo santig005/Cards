@@ -20,10 +20,10 @@ const PRO_ITEMS = [
 
 export function Pricing(): React.JSX.Element {
   return (
-    <section id="precios" className="bg-stone-50 py-24">
+    <section id="precios" className="bg-stone-50 border-t border-stone-200/70 py-24">
       <div className="max-w-4xl mx-auto px-4">
         <Reveal className="text-center mb-16">
-          <p className="text-amber-600 text-sm font-bold uppercase tracking-widest mb-3">Precios</p>
+          <p className="text-amber-600 text-[13px] font-bold uppercase tracking-[0.18em] mb-3">Precios</p>
           <h2 className="text-4xl md:text-5xl font-black text-stone-900 mb-4">Precios simples</h2>
           <p className="text-stone-500 text-lg">Sin sorpresas. Sin comisiones.</p>
         </Reveal>
@@ -60,7 +60,7 @@ export function Pricing(): React.JSX.Element {
 
               <Link
                 href="/registro"
-                className="w-full h-12 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-base hover:from-amber-400 hover:to-amber-500 transition-all hover:scale-[1.02] active:scale-[0.99] shadow-[0_4px_16px_-4px_rgb(245_158_11_/_0.5)] flex items-center justify-center"
+                className="btn-shine w-full h-12 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-base hover:from-amber-400 hover:to-amber-500 transition-all hover:scale-[1.02] active:scale-[0.99] shadow-[0_4px_16px_-4px_rgb(245_158_11_/_0.5)] flex items-center justify-center"
               >
                 Empezar gratis →
               </Link>

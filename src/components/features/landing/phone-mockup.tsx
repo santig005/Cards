@@ -33,9 +33,9 @@ export function PhoneMockup(): React.JSX.Element {
   }, [])
 
   return (
-    <div ref={ref} className="relative max-w-[300px] mx-auto animate-float" style={{ animationDelay: '1s' }}>
+    <div ref={ref} className="relative w-[240px] sm:w-[256px] animate-float" style={{ animationDelay: '1s' }}>
       {/* Glow detrás del teléfono */}
-      <div className="absolute inset-0 blur-3xl bg-amber-500/20 rounded-full scale-150 pointer-events-none" />
+      <div className="absolute inset-0 blur-3xl bg-amber-500/15 rounded-full scale-125 pointer-events-none" />
 
       <Tilt max={9}>
         {/* Marco */}

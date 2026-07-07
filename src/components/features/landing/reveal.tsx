@@ -24,7 +24,9 @@ export function Reveal({ children, delay = 0, className = '', threshold = 0.15 }
     if (!el) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        // Visible al intersectar, o si quedó por encima del viewport
+        // (ej. salto directo por anchor): no dejar contenido oculto atrás.
+        if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
           setVisible(true)
           observer.disconnect()
         }
