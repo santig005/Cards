@@ -27,14 +27,14 @@ const TESTIMONIALS = [
 
 export function Testimonials(): React.JSX.Element {
   return (
-    <section className="bg-stone-50 py-24 relative overflow-hidden">
+    <section className="bg-sellio-bg py-24 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4">
         <Reveal className="text-center mb-16">
-          <p className="text-amber-600 text-[13px] font-bold uppercase tracking-[0.18em] mb-3">Testimonios</p>
-          <h2 className="text-4xl md:text-5xl font-black text-stone-900 mb-4">
+          <p className="text-sellio-primary text-[13px] font-bold uppercase tracking-[0.18em] mb-3">Testimonios</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-sellio-ink mb-4">
             Negocios que ya fidelizan
           </h2>
-          <p className="text-stone-500 text-lg max-w-xl mx-auto">
+          <p className="text-sellio-ink-soft text-lg max-w-xl mx-auto">
             Historias reales de comercios que dejaron el cartón atrás.
           </p>
         </Reveal>
@@ -42,25 +42,25 @@ export function Testimonials(): React.JSX.Element {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((t, i) => (
             <Reveal key={t.name} delay={i * 130}>
-              <figure className="bg-white rounded-2xl p-7 shadow-sm border border-stone-100 card-hover h-full flex flex-col">
+              <figure className="bg-sellio-card rounded-sellio-xl p-7 shadow-sellio-sm border border-sellio-border-soft card-hover h-full flex flex-col">
                 {/* Estrellas */}
                 <div className="flex gap-1 mb-4" aria-label="5 de 5 estrellas">
                   {Array.from({ length: 5 }).map((_, s) => (
-                    <Star key={s} className="w-4 h-4 text-amber-500 fill-amber-500" aria-hidden />
+                    <Star key={s} className="w-4 h-4 text-sellio-primary fill-sellio-primary" aria-hidden />
                   ))}
                 </div>
 
-                <blockquote className="text-stone-700 leading-relaxed mb-6 flex-1">
+                <blockquote className="text-sellio-ink-soft leading-relaxed mb-6 flex-1">
                   “{t.quote}”
                 </blockquote>
 
                 <figcaption className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-stone-950 font-black text-sm shadow-[0_4px_12px_-2px_rgb(245_158_11_/_0.35)]">
+                  <div className="w-10 h-10 rounded-full bg-sellio-primary flex items-center justify-center text-white font-bold text-sm shadow-sellio-primary">
                     {t.initial}
                   </div>
                   <div>
-                    <p className="text-stone-900 font-bold text-sm">{t.name}</p>
-                    <p className="text-stone-500 text-xs">{t.business}</p>
+                    <p className="text-sellio-ink font-bold text-sm">{t.name}</p>
+                    <p className="text-sellio-muted text-xs">{t.business}</p>
                   </div>
                 </figcaption>
               </figure>

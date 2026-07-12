@@ -32,15 +32,15 @@ const BUSINESS_TYPES: { label: string; icon: LucideIcon }[] = [
  */
 export function Marquee(): React.JSX.Element {
   return (
-    <section className="bg-stone-950 border-y border-stone-800/60 py-9 overflow-hidden">
-      <p className="text-center text-stone-600 text-[11px] font-semibold uppercase tracking-[0.22em] mb-6">
+    <section className="bg-sellio-bg-soft border-y border-sellio-border-soft py-9 overflow-hidden">
+      <p className="text-center text-sellio-muted-light text-[11px] font-semibold uppercase tracking-[0.22em] mb-6">
         Programas de fidelización activos en
       </p>
 
       <div className="relative overflow-hidden">
         {/* Fades laterales */}
-        <div className="absolute left-0 top-0 bottom-0 w-28 bg-gradient-to-r from-stone-950 to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-28 bg-gradient-to-l from-stone-950 to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-28 bg-gradient-to-r from-sellio-bg-soft to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-28 bg-gradient-to-l from-sellio-bg-soft to-transparent z-10 pointer-events-none" />
 
         <div className="flex w-max animate-marquee hover:[animation-play-state:paused] gap-4 pr-4">
           {[0, 1].map((copy) => (
@@ -48,9 +48,9 @@ export function Marquee(): React.JSX.Element {
               {BUSINESS_TYPES.map(({ label, icon: Icon }) => (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-stone-800 bg-stone-900/70 px-5 py-2.5 text-sm font-medium text-stone-400 transition-colors hover:border-amber-500/40 hover:text-stone-200 cursor-default"
+                  className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-sellio-border bg-white px-5 py-2.5 text-sm font-medium text-sellio-ink-soft transition-colors hover:border-sellio-primary/40 hover:text-sellio-ink cursor-default"
                 >
-                  <Icon className="w-4 h-4 text-amber-500/90" strokeWidth={1.8} aria-hidden />
+                  <Icon className="w-4 h-4 text-sellio-primary/80" strokeWidth={1.8} aria-hidden />
                   {label}
                 </span>
               ))}

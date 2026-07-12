@@ -29,6 +29,36 @@
      que clases custom porque genera la utilidad junto al resto de Tailwind. */
   --animate-marquee: marquee 36s linear infinite;
   @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ─── Sellio landing — paleta violeta/navy (SOLO landing, ver page.tsx) ───
+     Namespace propio para no pisar la paleta `violet-*` nativa de Tailwind
+     ni los tokens `--color-brand`/`--radius-*` compartidos con dashboard/auth. */
+  --color-sellio-bg:            #f5f9fc;
+  --color-sellio-bg-soft:       #eef5fa;
+  --color-sellio-card:          #ffffff;
+  --color-sellio-ink:           #111318;
+  --color-sellio-ink-soft:      #3f4652;
+  --color-sellio-muted:         #7a8391;
+  --color-sellio-muted-light:   #a7afba;
+  --color-sellio-primary:       #635bff;
+  --color-sellio-primary-hover: #5148e8;
+  --color-sellio-primary-soft:  #eeedff;
+  --color-sellio-dark:          #080a0d;
+  --color-sellio-dark-soft:     #0d1117;
+  --color-sellio-dark-card:     #111722;
+  --color-sellio-border:        #e4e9ef;
+  --color-sellio-border-soft:   #f0f3f7;
+
+  --shadow-sellio-xs:      0 4px 12px rgba(15,23,42,.04);
+  --shadow-sellio-sm:      0 8px 24px rgba(15,23,42,.06);
+  --shadow-sellio-lg:      0 28px 80px rgba(15,23,42,.12);
+  --shadow-sellio-primary: 0 14px 32px rgba(99,91,255,.25);
+
+  --radius-sellio-xl:   28px;
+  --radius-sellio-2xl:  34px;
+  --radius-sellio-pill: 999px;
+
+  --font-sellio: var(--font-plex-sans), 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
 }
 
 /* ─── Modo noche — overrides de tokens (OKLCH cálido, no negro puro) ─────────── */
@@ -180,6 +210,14 @@ body {
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* Glass — landing Sellio (chips flotantes sobre fondo claro) */
+.glass-sellio {
+  background: rgba(255 255 255 / .85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(99 91 255 / .14);
+}
+
 /* Card hover lift */
 .card-hover {
   transition: transform .2s ease, box-shadow .2s ease;
@@ -233,11 +271,11 @@ input[type='number'] { -moz-appearance: textfield; }
   will-change: transform;
 }
 .aurora-a {
-  background: radial-gradient(circle, rgb(245 158 11 / .16), transparent 65%);
+  background: radial-gradient(circle, rgb(99 91 255 / .18), transparent 65%);
   animation: aurora-drift-a 18s ease-in-out infinite;
 }
 .aurora-b {
-  background: radial-gradient(circle, rgb(217 119 6 / .12), transparent 65%);
+  background: radial-gradient(circle, rgb(81 72 232 / .14), transparent 65%);
   animation: aurora-drift-b 24s ease-in-out infinite;
 }
 
@@ -279,7 +317,7 @@ input[type='number'] { -moz-appearance: textfield; }
   border-radius: inherit;
   background: radial-gradient(
     280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgb(245 158 11 / .12),
+    rgb(99 91 255 / .10),
     transparent 70%
   );
   opacity: 0;
@@ -368,11 +406,11 @@ input[type='number'] { -moz-appearance: textfield; }
 .chip-float-a { animation: chip-float-a 4.5s ease-in-out infinite; }
 .chip-float-b { animation: chip-float-b 5.5s ease-in-out infinite; }
 
-/* Fondo de rejilla fina (hero) */
+/* Fondo de rejilla fina (usada en la sección oscura "cómo funciona") */
 .grid-fade {
   background-image:
-    linear-gradient(rgb(245 158 11 / .05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(245 158 11 / .05) 1px, transparent 1px);
+    linear-gradient(rgb(99 91 255 / .08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(99 91 255 / .08) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 75%);
