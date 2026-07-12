@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Luz radial ámbar muy sutil que sigue al cursor dentro del hero.
+ * Luz radial violeta muy sutil que sigue al cursor dentro del hero.
  * Escribe transform directo al DOM vía rAF (sin re-renders).
  */
 export function CursorGlow(): React.JSX.Element {
@@ -46,7 +46,7 @@ export function CursorGlow(): React.JSX.Element {
       aria-hidden
       className="absolute top-0 left-0 w-[500px] h-[500px] rounded-full pointer-events-none opacity-0 transition-opacity duration-500"
       style={{
-        background: 'radial-gradient(circle, rgb(245 158 11 / .07), transparent 60%)',
+        background: 'radial-gradient(circle, rgb(99 91 255 / .07), transparent 60%)',
         willChange: 'transform',
       }}
     />

@@ -6,12 +6,12 @@ import { PhoneMockup } from './phone-mockup'
 
 /** Headline con cada palabra subiendo desde su máscara, escalonada. */
 function AnimatedHeadline(): React.JSX.Element {
-  const lineOne = ['Fidelizá', 'a', 'tus', 'clientes.']
+  const lineOne = ['Fideliza', 'a', 'tus', 'clientes.']
   const lineTwo = ['Sin', 'tarjetas', 'físicas.']
 
   return (
-    <h1 className="text-4xl sm:text-5xl xl:text-6xl font-black leading-[1.08] tracking-tight mb-6">
-      <span className="text-stone-100">
+    <h1 className="text-[clamp(2.75rem,6vw,4.5rem)] font-normal leading-[0.98] tracking-[-0.03em] mb-6">
+      <span className="text-sellio-ink">
         {lineOne.map((word, i) => (
           <span key={word} className="word-mask">
             <span className="word-rise" style={{ '--word-delay': `${i * 80}ms` } as React.CSSProperties}>
@@ -25,10 +25,8 @@ function AnimatedHeadline(): React.JSX.Element {
       <span>
         {lineTwo.map((word, i) => (
           <span key={word} className="word-mask">
-            {/* El shimmer va en cada palabra: background-clip:text no pinta a
-                través de hijos con overflow+transform (los word-mask). */}
             <span
-              className="word-rise shimmer-gold"
+              className="word-rise text-sellio-primary font-medium"
               style={{ '--word-delay': `${(lineOne.length + i) * 80 + 100}ms` } as React.CSSProperties}
             >
               {word}
@@ -49,14 +47,7 @@ const STATS = [
 
 export function Hero(): React.JSX.Element {
   return (
-    <section className="relative bg-gradient-to-br from-stone-950 via-[#1a0e00] to-stone-950 pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
-      {/* Aurora: blobs de luz que derivan */}
-      <div className="aurora-a w-[520px] h-[520px] top-[-10%] left-[5%]" />
-      <div className="aurora-b w-[620px] h-[620px] bottom-[-25%] right-[0%]" />
-
-      {/* Rejilla fina con máscara radial */}
-      <div className="absolute inset-0 grid-fade" />
-
+    <section className="relative bg-sellio-bg pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
       {/* Luz que sigue al cursor */}
       <CursorGlow />
 
@@ -64,18 +55,18 @@ export function Hero(): React.JSX.Element {
         {/* ── Columna izquierda: copy ── */}
         <div className="text-center md:text-left">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/25 bg-amber-500/[0.06] text-amber-400 text-[13px] font-medium mb-7 animate-fade-up">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-sellio-pill border border-sellio-border bg-white text-sellio-primary text-[13px] font-medium mb-7 shadow-sellio-xs animate-fade-up">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75 animate-ping" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500" />
+              <span className="absolute inline-flex h-full w-full rounded-full bg-sellio-primary opacity-75 animate-ping" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-sellio-primary" />
             </span>
             Fidelización digital para negocios
           </div>
 
           <AnimatedHeadline />
 
-          <p className="text-lg text-stone-400 max-w-lg mx-auto md:mx-0 mb-9 leading-relaxed animate-fade-up stagger-4">
-            Creá tu programa de sellos digital en 2 minutos. Tus clientes acumulan
+          <p className="text-lg text-sellio-ink-soft max-w-lg mx-auto md:mx-0 mb-9 leading-relaxed animate-fade-up stagger-4">
+            Crea tu programa de sellos digital en 2 minutos. Tus clientes acumulan
             puntos con su celular — sin apps, sin fricción.
           </p>
 
@@ -84,7 +75,7 @@ export function Hero(): React.JSX.Element {
             <Magnetic>
               <Link
                 href="/registro"
-                className="btn-shine h-12 px-7 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-base hover:from-amber-400 hover:to-amber-500 transition-colors shadow-[0_8px_24px_-4px_rgb(245_158_11_/_0.5)] flex items-center gap-2"
+                className="btn-shine h-12 px-7 rounded-sellio-pill bg-sellio-primary text-white font-semibold text-base hover:bg-sellio-primary-hover transition-colors shadow-sellio-primary flex items-center gap-2"
               >
                 Empezar gratis
                 <span aria-hidden>→</span>
@@ -92,7 +83,7 @@ export function Hero(): React.JSX.Element {
             </Magnetic>
             <a
               href="#como-funciona"
-              className="h-12 px-7 rounded-xl border border-stone-700/80 bg-stone-900/40 text-stone-300 font-semibold text-base hover:border-amber-500/40 hover:text-stone-100 hover:bg-stone-900/70 transition-all flex items-center gap-2"
+              className="h-12 px-7 rounded-sellio-pill border border-sellio-border bg-white text-sellio-ink-soft font-semibold text-base hover:border-sellio-primary/40 hover:text-sellio-ink hover:bg-sellio-bg-soft transition-all flex items-center gap-2"
             >
               Ver cómo funciona
             </a>
@@ -102,10 +93,10 @@ export function Hero(): React.JSX.Element {
           <div className="flex items-start justify-center md:justify-start gap-8 sm:gap-10 animate-fade-up stagger-6">
             {STATS.map((stat) => (
               <div key={stat.label} className="text-center md:text-left">
-                <p className="text-3xl font-black tabular-nums bg-gradient-to-b from-amber-300 to-amber-500 bg-clip-text text-transparent">
+                <p className="text-3xl font-bold tabular-nums tracking-[-0.03em] text-sellio-ink">
                   <CountUp end={stat.end} suffix={stat.suffix} />
                 </p>
-                <p className="text-[11px] text-stone-500 uppercase tracking-[0.14em] mt-1">{stat.label}</p>
+                <p className="text-[11px] text-sellio-muted uppercase tracking-[0.14em] mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -116,24 +107,24 @@ export function Hero(): React.JSX.Element {
           <PhoneMockup />
 
           {/* Chip flotante: sello registrado */}
-          <div className="chip-float-a absolute top-[1%] left-0 sm:left-[4%] lg:top-[6%] lg:-left-8 glass-dark rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-[0_16px_40px_-10px_rgb(0_0_0_/_0.6)] animate-fade-up stagger-5">
-            <div className="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-sm">
+          <div className="chip-float-a absolute top-[1%] left-0 sm:left-[4%] lg:top-[6%] lg:-left-8 glass-sellio rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-sellio-lg animate-fade-up stagger-5">
+            <div className="w-8 h-8 rounded-full bg-sellio-primary-soft border border-sellio-primary/20 flex items-center justify-center text-sm">
               ☕
             </div>
             <div>
-              <p className="text-stone-100 text-xs font-bold leading-tight">+1 sello registrado</p>
-              <p className="text-stone-500 text-[10px]">Café El Rincón · ahora</p>
+              <p className="text-sellio-ink text-xs font-bold leading-tight">+1 sello registrado</p>
+              <p className="text-sellio-muted text-[10px]">Café El Rincón · ahora</p>
             </div>
           </div>
 
           {/* Chip flotante: premio */}
-          <div className="chip-float-b absolute bottom-[2%] -right-2 sm:right-[2%] lg:bottom-[16%] lg:-right-4 glass-dark rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-[0_16px_40px_-10px_rgb(0_0_0_/_0.6)] animate-fade-up stagger-6">
-            <div className="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-sm">
+          <div className="chip-float-b absolute bottom-[2%] -right-2 sm:right-[2%] lg:bottom-[16%] lg:-right-4 glass-sellio rounded-2xl px-4 py-3 hidden sm:flex items-center gap-3 shadow-sellio-lg animate-fade-up stagger-6">
+            <div className="w-8 h-8 rounded-full bg-sellio-primary-soft border border-sellio-primary/20 flex items-center justify-center text-sm">
               🏆
             </div>
             <div>
-              <p className="text-stone-100 text-xs font-bold leading-tight">¡Premio desbloqueado!</p>
-              <p className="text-stone-500 text-[10px]">Martina canjeó un café gratis</p>
+              <p className="text-sellio-ink text-xs font-bold leading-tight">¡Premio desbloqueado!</p>
+              <p className="text-sellio-muted text-[10px]">Martina canjeó un café gratis</p>
             </div>
           </div>
         </div>

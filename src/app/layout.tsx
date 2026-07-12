@@ -1,11 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist } from 'next/font/google'
+import { Geist, IBM_Plex_Sans } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale } from 'next-intl/server'
 import './globals.css'
 
 const geist = Geist({
   variable: '--font-geist',
+  subsets: ['latin'],
+  display: 'swap',
+})
+
+// Solo se usa en el landing (clase `font-sellio`) — el resto de la app sigue con Geist.
+const plexSans = IBM_Plex_Sans({
+  variable: '--font-plex-sans',
+  weight: ['400', '500', '600', '700'],
   subsets: ['latin'],
   display: 'swap',
 })
@@ -30,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = await getLocale()
 
   return (
-    <html lang={locale} className={`${geist.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang={locale} className={`${geist.variable} ${plexSans.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Anti-FOUC: fija .dark antes del primer paint, según cookie o preferencia del SO */}
         <script

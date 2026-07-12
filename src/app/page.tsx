@@ -16,7 +16,7 @@ export default async function RootPage(): Promise<React.JSX.Element> {
   if (user) redirect('/dashboard')
 
   return (
-    <div className="bg-stone-950 text-stone-100">
+    <div className="font-sellio bg-sellio-bg text-sellio-ink">
       <LandingNavbar />
       <Hero />
       <Marquee />

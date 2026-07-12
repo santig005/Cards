@@ -36,7 +36,7 @@ export function PhoneMockup(): React.JSX.Element {
   return (
     <div ref={ref} className="relative w-[240px] sm:w-[256px] animate-float" style={{ animationDelay: '1s' }}>
       {/* Glow detrás del teléfono */}
-      <div className="absolute inset-0 blur-3xl bg-amber-500/15 rounded-full scale-125 pointer-events-none" />
+      <div className="absolute inset-0 blur-3xl bg-sellio-primary/15 rounded-full scale-125 pointer-events-none" />
 
       <ScrollRotate>
       <Tilt max={7}>
@@ -49,7 +49,7 @@ export function PhoneMockup(): React.JSX.Element {
               <span className="text-stone-400 text-[10px]">9:41</span>
               <div className="flex gap-1 items-center">
                 <div className="w-4 h-2 border border-stone-500 rounded-sm overflow-hidden">
-                  <div className="w-3/4 h-full bg-amber-400 rounded-sm" />
+                  <div className="w-3/4 h-full bg-sellio-primary rounded-sm" />
                 </div>
               </div>
             </div>
@@ -62,8 +62,8 @@ export function PhoneMockup(): React.JSX.Element {
                   <p className="text-stone-400 text-[10px]">Tu tarjeta</p>
                   <p className="text-stone-100 font-bold text-sm">Café El Rincón</p>
                 </div>
-                <div className="w-7 h-7 rounded-full bg-amber-500/20 border border-amber-500/30 flex items-center justify-center">
-                  <span className="text-amber-400 text-[10px] font-bold">M</span>
+                <div className="w-7 h-7 rounded-full bg-sellio-primary/20 border border-sellio-primary/30 flex items-center justify-center">
+                  <span className="text-sellio-primary text-[10px] font-bold">M</span>
                 </div>
               </div>
 
@@ -72,7 +72,7 @@ export function PhoneMockup(): React.JSX.Element {
                 className="rounded-2xl p-5 relative overflow-hidden"
                 style={{
                   background:
-                    'linear-gradient(135deg, #b45309 0%, #d97706 45%, #f59e0b 70%, #b45309 100%)',
+                    'linear-gradient(135deg, #5148e8 0%, #635bff 45%, #7c74ff 70%, #5148e8 100%)',
                 }}
               >
                 <div
@@ -85,10 +85,10 @@ export function PhoneMockup(): React.JSX.Element {
                 <div className="relative z-10">
                   <div className="flex justify-between items-start mb-4">
                     <div>
-                      <p className="text-amber-900/70 text-[9px] uppercase tracking-widest font-bold">SELLIO</p>
-                      <p className="text-stone-950 font-bold text-sm">Café El Rincón</p>
+                      <p className="text-white/70 text-[9px] uppercase tracking-widest font-bold">SELLIO</p>
+                      <p className="text-white font-bold text-sm">Café El Rincón</p>
                     </div>
-                    <div className="w-8 h-8 rounded-xl bg-stone-950/20 flex items-center justify-center text-stone-950 font-black text-sm">
+                    <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-white font-black text-sm">
                       C
                     </div>
                   </div>
@@ -102,8 +102,8 @@ export function PhoneMockup(): React.JSX.Element {
                           key={i}
                           className={`w-full aspect-square rounded-full flex items-center justify-center text-[8px] ${
                             filled
-                              ? 'bg-stone-950/30 text-stone-950/70'
-                              : 'bg-stone-950/10 border border-stone-950/20'
+                              ? 'bg-white/30 text-white/80'
+                              : 'bg-white/10 border border-white/20'
                           }`}
                         >
                           {filled && active && (
@@ -115,7 +115,7 @@ export function PhoneMockup(): React.JSX.Element {
                       )
                     })}
                   </div>
-                  <p className="text-stone-950/60 text-[9px]">
+                  <p className="text-white/70 text-[9px]">
                     {FILLED_STAMPS}/{TOTAL_STAMPS} · Café gratis al completar
                   </p>
                 </div>
@@ -125,28 +125,28 @@ export function PhoneMockup(): React.JSX.Element {
               <div className="bg-stone-900 rounded-xl p-3">
                 <div className="flex justify-between text-[10px] text-stone-400 mb-1.5">
                   <span>Progreso</span>
-                  <span className="text-amber-400 font-semibold">
+                  <span className="text-sellio-primary font-semibold">
                     {FILLED_STAMPS}/{TOTAL_STAMPS}
                   </span>
                 </div>
                 <div className="h-1.5 bg-stone-800 rounded-full overflow-hidden">
                   {active && (
-                    <div className="h-full w-[70%] bg-gradient-to-r from-amber-500 to-amber-400 rounded-full fill-bar" />
+                    <div className="h-full w-[70%] bg-gradient-to-r from-sellio-primary to-[#7c74ff] rounded-full fill-bar" />
                   )}
                 </div>
               </div>
 
               {/* Aviso de premio — aparece cuando terminan de estamparse los sellos */}
               <div
-                className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 flex items-center gap-2 transition-all duration-500"
+                className="bg-sellio-primary/10 border border-sellio-primary/20 rounded-xl p-3 flex items-center gap-2 transition-all duration-500"
                 style={{
                   opacity: active ? 1 : 0,
                   transform: active ? 'translateY(0)' : 'translateY(8px)',
                   transitionDelay: `${300 + FILLED_STAMPS * 140 + 200}ms`,
                 }}
               >
-                <span className="text-amber-400 text-sm">🏆</span>
-                <p className="text-[10px] text-amber-300">
+                <span className="text-sellio-primary text-sm">🏆</span>
+                <p className="text-[10px] text-sellio-primary">
                   ¡Te faltan <strong>3 sellos</strong> para tu café gratis!
                 </p>
               </div>
