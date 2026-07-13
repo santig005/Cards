@@ -6,22 +6,28 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hint?: string
   icon?: React.ReactNode
   dark?: boolean
+  /** Rebrand landing/auth (violeta) — no usar fuera de esas superficies. */
+  variant?: 'default' | 'sellio'
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, hint, icon, dark = false, className = '', id, ...props }, ref) => {
+  ({ label, error, hint, icon, dark = false, variant = 'default', className = '', id, ...props }, ref) => {
     const inputId = id ?? label?.toLowerCase().replace(/\s+/g, '-')
+    const sellio = variant === 'sellio'
 
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={inputId} className={`text-sm font-medium select-none ${dark ? 'text-stone-300' : 'text-fg'}`}>
+          <label
+            htmlFor={inputId}
+            className={`text-sm font-medium select-none ${sellio ? 'text-sellio-ink-soft' : dark ? 'text-stone-300' : 'text-fg'}`}
+          >
             {label}
           </label>
         )}
         <div className="relative">
           {icon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500 pointer-events-none">
+            <div className={`absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none ${sellio ? 'text-sellio-muted' : 'text-stone-500'}`}>
               {icon}
             </div>
           )}
@@ -30,16 +36,19 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             className={`
               h-11 w-full rounded-xl text-sm transition-all duration-150
-              focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-400
+              focus:outline-none focus:ring-2
               disabled:opacity-50 disabled:cursor-not-allowed
               ${icon ? 'pl-10 pr-3' : 'px-3.5'}
-              ${dark
-                ? 'bg-stone-800 border border-stone-700 text-stone-100 placeholder:text-stone-500 hover:border-stone-600'
-                : 'bg-surface border text-fg placeholder:text-muted'
+              ${sellio
+                ? 'bg-sellio-card border text-sellio-ink placeholder:text-sellio-muted focus:ring-sellio-primary/25 focus:border-sellio-primary'
+                : 'focus:ring-amber-500/40 focus:border-amber-400 ' +
+                  (dark
+                    ? 'bg-stone-800 border border-stone-700 text-stone-100 placeholder:text-stone-500 hover:border-stone-600'
+                    : 'bg-surface border text-fg placeholder:text-muted')
               }
               ${error
                 ? 'border-red-400 focus:ring-red-300/40'
-                : dark ? '' : 'border-border hover:border-border-strong'
+                : sellio ? 'border-sellio-border hover:border-sellio-primary/40' : dark ? '' : 'border-border hover:border-border-strong'
               }
               ${className}
             `}
@@ -54,7 +63,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {error}
           </p>
         )}
-        {hint && !error && <p className={`text-xs ${dark ? 'text-stone-500' : 'text-muted'}`}>{hint}</p>}
+        {hint && !error && (
+          <p className={`text-xs ${sellio ? 'text-sellio-muted' : dark ? 'text-stone-500' : 'text-muted'}`}>{hint}</p>
+        )}
       </div>
     )
   }

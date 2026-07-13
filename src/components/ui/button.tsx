@@ -1,6 +1,6 @@
 import { type ButtonHTMLAttributes, forwardRef } from 'react'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline' | 'dark'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline' | 'dark' | 'sellio'
 type Size    = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -16,6 +16,8 @@ const variants: Record<Variant, string> = {
   danger:    'bg-red-500 text-white hover:bg-red-600 shadow-sm',
   outline:   'bg-surface text-fg border border-border hover:bg-surface-2 hover:border-border-strong shadow-sm',
   dark:      'bg-stone-900 text-amber-400 border border-amber-500/20 hover:bg-stone-800 hover:border-amber-500/40 shadow-sm',
+  // Rebrand landing/auth (violeta) — no usar fuera de esas superficies.
+  sellio:    'bg-sellio-primary text-white font-semibold hover:bg-sellio-primary-hover shadow-sellio-primary',
 }
 
 const sizes: Record<Size, string> = {

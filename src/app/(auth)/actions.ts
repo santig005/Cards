@@ -50,6 +50,7 @@ export async function register(formData: FormData) {
     businessName: formData.get('businessName') as string,
     email: formData.get('email') as string,
     password: formData.get('password') as string,
+    confirmPassword: formData.get('confirmPassword') as string,
   }
 
   const v = await getTranslations('validation')
@@ -58,6 +59,7 @@ export async function register(formData: FormData) {
     passwordMin: v('passwordMin'),
     nameMin2: v('nameMin2'),
     nameMax80: v('nameMax80'),
+    passwordMismatch: v('passwordMismatch'),
   })
   const result = schema.safeParse(raw)
   if (!result.success) {
@@ -71,10 +73,18 @@ export async function register(formData: FormData) {
     password: result.data.password,
   })
 
-  if (error) return { error: error.message }
-
   const t = await getTranslations('errors')
+
+  if (error) {
+    if (error.code === 'user_already_exists') return { error: t('emailAlreadyRegistered') }
+    return { error: t('accountCreationError') }
+  }
+
   if (!data.user) return { error: t('accountCreationError') }
+
+  if (data.user.identities?.length === 0) {
+    return { error: t('emailAlreadyRegistered') }
+  }
 
   // Crear el tenant en la DB
   const baseSlug = slugify(result.data.businessName)

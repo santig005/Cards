@@ -9,22 +9,22 @@ export default async function LoginPage() {
     <div className="w-full max-w-sm animate-fade-up">
       <div className="mb-8">
         {/* Mobile logo — only visible when left panel is hidden */}
-        <div className="md:hidden flex items-center gap-2 mb-8">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center">
-            <span className="text-stone-950 text-sm font-bold">S</span>
+        <Link href="/" className="md:hidden flex items-center gap-2 mb-8">
+          <div className="w-8 h-8 rounded-xl bg-sellio-primary flex items-center justify-center">
+            <span className="text-white text-sm font-bold">S</span>
           </div>
-          <span className="font-bold text-fg">Sellio</span>
-        </div>
+          <span className="font-bold text-sellio-ink">Sellio</span>
+        </Link>
 
-        <h2 className="text-2xl font-bold text-fg">{t('loginTitle')}</h2>
-        <p className="text-muted text-sm mt-1">{t('loginSubtitle')}</p>
+        <h2 className="text-2xl font-bold text-sellio-ink">{t('loginTitle')}</h2>
+        <p className="text-sellio-muted text-sm mt-1">{t('loginSubtitle')}</p>
       </div>
 
       <LoginForm />
 
-      <p className="text-center text-sm text-muted mt-6">
+      <p className="text-center text-sm text-sellio-muted mt-6">
         {t('noAccount')}{' '}
-        <Link href="/registro" className="text-amber-600 font-semibold hover:text-amber-700">
+        <Link href="/registro" className="text-sellio-primary font-semibold hover:text-sellio-primary-hover">
           {t('registerLink')}
         </Link>
       </p>

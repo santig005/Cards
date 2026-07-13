@@ -31,6 +31,7 @@ export function LoginForm() {
   return (
     <form action={action} className="space-y-4">
       <Input
+        variant="sellio"
         name="email"
         type="email"
         label={t('emailLabel')}
@@ -41,6 +42,7 @@ export function LoginForm() {
       />
       <div className="space-y-1.5">
         <Input
+          variant="sellio"
           name="password"
           type="password"
           label={t('passwordLabel')}
@@ -52,7 +54,7 @@ export function LoginForm() {
         <div className="text-right">
           <button
             type="button"
-            className="text-xs text-muted hover:text-amber-600 transition-colors"
+            className="text-xs text-sellio-muted hover:text-sellio-primary transition-colors"
           >
             {t('forgotPassword')}
           </button>
@@ -60,7 +62,7 @@ export function LoginForm() {
       </div>
 
       {state?.error && (
-        <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-4 py-3 dark:text-red-400 dark:bg-red-950/40 dark:border-red-900/50">
+        <div className="flex items-center gap-2 text-sm text-red-600 bg-red-50 border border-red-100 rounded-sellio-lg px-4 py-3">
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="currentColor">
             <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm-.75 3.75a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0v-3.5zm.75 7a.875.875 0 1 1 0-1.75.875.875 0 0 1 0 1.75z" />
           </svg>
@@ -70,7 +72,7 @@ export function LoginForm() {
 
       <Button
         type="submit"
-        variant="primary"
+        variant="sellio"
         size="xl"
         loading={pending}
         className="w-full mt-2"
